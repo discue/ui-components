@@ -1,32 +1,32 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    assignees:
-      - stfsy
-    directory: /
-    schedule:
-      interval: monthly
-    versioning-strategy: increase
-    ignore:
-      - dependency-name: chai
-    groups:
-      vuepress:
-        patterns:
-          - "vuepress*"
-          - "@vuepress*"
-      tailwind:
-        patterns: 
-          - "tailwindcss*"
-          - "@tailwindcss*"
-      jest:
-        patterns: 
-          - "jest*"
-          - "*jest*" 
-          - "@jest*"
-
-  - package-ecosystem: github-actions
-    assignees:
-      - stfsy
-    directory: /
-    schedule:
-      interval: monthly
+- package-ecosystem: npm
+  assignees:
+  - stfsy
+  directory: /
+  schedule:
+    interval: monthly
+  versioning-strategy: increase
+  ignore:
+  - dependency-name: chai
+  groups:
+    vuepress:
+      patterns:
+      - "vuepress*"
+      - "@vuepress*"
+    all-npm-deps:
+      patterns:
+      - "*"
+      exclude-patterns:
+      - "vuepress*"
+      - "@vuepress*"
+- package-ecosystem: github-actions
+  assignees:
+  - stfsy
+  directory: /
+  schedule:
+    interval: monthly
+  groups:
+    all-github-actions:
+      patterns:
+      - "*"
